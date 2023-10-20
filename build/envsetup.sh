@@ -67,6 +67,32 @@ function breakfast()
 
 alias bib=breakfast
 
+function scalar()
+{
+    local device="$1"
+    local variant="${2:-userdebug}"
+    source ${ANDROID_BUILD_TOP}/vendor/lineage/vars/aosp_target_release
+
+    if [ -z "$device" ]; then
+        if [ -z "$TARGET_PRODUCT" ]; then
+            echo "Usage: scalar <device> [user|userdebug|eng]"
+            return 1
+        fi
+        device="${TARGET_PRODUCT#*_}"
+        variant="$TARGET_BUILD_VARIANT"
+    fi
+
+    case "$variant" in
+        user|userdebug|eng)
+            lunch scalar_$device-$aosp_target_release-$variant
+            ;;
+        *)
+            echo "Invalid build variant: $variant (user, userdebug or eng)"
+            return 1
+            ;;
+    esac
+}
+
 function eat()
 {
     if [ "$OUT" ] ; then
