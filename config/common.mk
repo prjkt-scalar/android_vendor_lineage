@@ -297,6 +297,7 @@ PRODUCT_PACKAGE_OVERLAYS += vendor/crowdin/overlay
 PRODUCT_EXTRA_RECOVERY_KEYS += \
     vendor/lineage/build/target/product/security/lineage
 
+include vendor/scalar/config/official.mk
 include vendor/lineage/config/version.mk
 include vendor/scalar/config/common.mk
 
