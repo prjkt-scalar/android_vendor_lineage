@@ -93,6 +93,21 @@ function scalar()
     esac
 }
 
+function printconfig()
+{
+    # The cache is only filled during lunch
+    if [ "$BUILD_VAR_CACHE_READY" = "true" ] && [ -n "$(_get_build_var_cached SCALAR_VERSION)" ]; then
+        [ -t 1 ] || local -x NO_COLOR=1
+        ${ANDROID_BUILD_TOP}/vendor/scalar/build/tools/banner.sh \
+            "Scalar $(_get_build_var_cached SCALAR_CODENAME)" \
+            Device "$(_get_build_var_cached TARGET_DEVICE)" \
+            Type "$(_get_build_var_cached LINEAGE_BUILDTYPE), $(_get_build_var_cached TARGET_BUILD_VARIANT)" \
+            Android "$(_get_build_var_cached PLATFORM_VERSION) ($(_get_build_var_cached BUILD_ID))" \
+            Build "mka scalar"
+    fi
+    _get_build_var_cached report_config
+}
+
 function eat()
 {
     if [ "$OUT" ] ; then
