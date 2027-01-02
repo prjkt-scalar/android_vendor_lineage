@@ -67,7 +67,7 @@ function breakfast()
 
 alias bib=breakfast
 
-function scalar()
+function scale()
 {
     local device="$1"
     local variant="${2:-userdebug}"
@@ -75,7 +75,7 @@ function scalar()
 
     if [ -z "$device" ]; then
         if [ -z "$TARGET_PRODUCT" ]; then
-            echo "Usage: scalar <device> [user|userdebug|eng]"
+            echo "Usage: scale <device> [user|userdebug|eng]"
             return 1
         fi
         device="${TARGET_PRODUCT#*_}"

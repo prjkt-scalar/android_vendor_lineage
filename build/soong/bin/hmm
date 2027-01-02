@@ -3,7 +3,7 @@ cat <<EOF
 Additional LineageOS functions:
 - brunch:          Runs "breakfast" and "mka bacon" for the provided device target.
 - breakfast:       Wrapper for "lunch".
-- scalar:          Selects the device to build, "mka scalar" then builds it.
+- scale:           Selects the device to build, "mka scalar" then builds it.
 - eat:             Reboots to recovery and installs the compiled OTA package.
 - omnom:           Runs "brunch" and "eat" for the provided device target.
 - cout:            Changes directory to out.
